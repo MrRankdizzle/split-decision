@@ -1023,10 +1023,17 @@ function blankState(name){return{
 }}
 let S=null;
 const store={
-  list(){ const out=[]; try{ for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i); if(k.startsWith(KEY)&&k!==KEY+'last'){ try{const v=JSON.parse(localStorage.getItem(k)); if(v&&v.name) out.push({key:k,name:v.name,updated:v.updated||0,pct:overall(v).pct});}catch(e){} } } }catch(e){} return out.sort((a,b)=>b.updated-a.updated); },
-  load(name){ try{ const v=JSON.parse(localStorage.getItem(KEY+slug(name))); if(v){ return deepMerge(blankState(name),v);} }catch(e){} return null; },
-  save(){ if(!S) return; S.updated=Date.now(); try{ localStorage.setItem(KEY+slug(S.name),JSON.stringify(S)); localStorage.setItem(KEY+'last',S.name); }catch(e){ toast('Could not save on this device (storage full or blocked). Use Backup to keep your work.'); } }
+  list(){ const out=[]; try{ for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i); if(k.startsWith(KEY)&&k!==KEY+'last'){ try{const v=unpackState(JSON.parse(localStorage.getItem(k))); if(v&&v.name) out.push({key:k,name:v.name,updated:v.updated||0,pct:overall(v).pct});}catch(e){} } } }catch(e){} return out.sort((a,b)=>b.updated-a.updated); },
+  load(name){ try{ const v=unpackState(JSON.parse(localStorage.getItem(KEY+slug(name)))); if(v){ return deepMerge(blankState(name),v);} }catch(e){} return null; },
+  save(){ if(!S) return; S.updated=Date.now(); try{ localStorage.setItem(KEY+slug(S.name),packState(S)); localStorage.setItem(KEY+'last',S.name); if(saveWarned){ saveWarned=false; toast('Saving works again.'); } }catch(e){ if(!saveWarned){ saveWarned=true; toast('Could not save on this device (storage full or blocked). Use Backup in the menu to keep your work.',6000); } } }
 };
+let saveWarned=false;
+/* Duplicated frames share the same ink and background images, so the saved copy keeps each image once and the frames point at it. */
+function packState(s){ const pool=[], idx=new Map(); const ref=v=>{ if(typeof v!=='string'||!v) return v; let i=idx.get(v); if(i==null){ i=pool.length; pool.push(v); idx.set(v,i); } return {p:i}; };
+  const frames=(s.l1&&s.l1.studio&&s.l1.studio.frames||[]).map(f=>({...f,ink:ref(f.ink),bg:ref(f.bg)}));
+  return JSON.stringify({...s,l1:{...s.l1,studio:{...s.l1.studio,frames}},_pool:pool}); }
+function unpackState(v){ if(!v||!v._pool) return v; const pool=v._pool; const un=x=>(x&&typeof x==='object'&&x.p!=null)?(pool[x.p]||null):x;
+  const frames=(v.l1&&v.l1.studio&&v.l1.studio.frames||[]).map(f=>({...f,ink:un(f.ink),bg:un(f.bg)})); const out={...v,l1:{...v.l1,studio:{...v.l1.studio,frames}}}; delete out._pool; return out; }
 function slug(n){return n.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-')}
 function deepMerge(base,over){ if(Array.isArray(over)) return over; if(over&&typeof over==='object'){ const o={...base}; for(const k in over) o[k]=deepMerge(base?base[k]:undefined,over[k]); return o;} return over===undefined?base:over; }
 let saveT=null; const save=()=>{ clearTimeout(saveT); saveT=setTimeout(()=>store.save(),250); };
@@ -1044,7 +1051,7 @@ function overall(st){
 }
 
 /* ===================== UI helpers ===================== */
-let toastT; function toast(msg){const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2600);}
+let toastT; function toast(msg,ms=2600){const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms);}
 function modal(html,{onOpen}={}){ const h=$('#modalHost'); h.innerHTML=`<div class="modal" id="modal"><div class="box">${html}</div></div>`; $('#modal').addEventListener('click',e=>{if(e.target.id==='modal') closeModal();}); if(onOpen) onOpen($('#modal .box')); }
 function closeModal(){$('#modalHost').innerHTML='';}
 function confirmBox(msg,yes){ modal(`<h3>${esc(msg)}</h3><div class="row" style="justify-content:flex-end"><button class="btn sec" id="mNo">Cancel</button><button class="btn bad" id="mYes">Yes, do it</button></div>`); $('#mNo').onclick=closeModal; $('#mYes').onclick=()=>{closeModal();yes();}; }
@@ -1090,7 +1097,7 @@ $('#nameIn').addEventListener('keydown',e=>{if(e.key==='Enter') openStudent($('#
 $('#topLogo').innerHTML=$('#heroIco').innerHTML=APP_ICON; $('#topLc').src=LC_LOGO; $('#lcLogoHero').src=LC_LOGO;
 $('#reportBtn').innerHTML=ico('report')+' Portfolio'; $$('[data-menu]').forEach(b=>{ b.innerHTML=ico('menu')+'<span>Menu</span>'; b.onclick=openMenu; });
 const doSwitch=()=>{store.save(); S=null; renderLanding();};
-$('#restoreIn').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const v=JSON.parse(r.result); if(!v.name) throw 0; S=deepMerge(blankState(v.name),v); store.save(); toast('Backup restored for '+S.name); openStudent(S.name);}catch(err){toast('That file is not a Split Decision backup.');} }; r.readAsText(f); e.target.value=''; });
+$('#restoreIn').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const v=unpackState(JSON.parse(r.result)); if(!v.name) throw 0; S=deepMerge(blankState(v.name),v); store.save(); toast('Backup restored for '+S.name); openStudent(S.name);}catch(err){toast('That file is not a Split Decision backup.');} }; r.readAsText(f); e.target.value=''; });
 const doBackup=()=>{ const data=JSON.stringify(S); const url=URL.createObjectURL(new Blob([data],{type:'application/json'})); modal(`<h3>Backup your progress</h3><p>This file holds everything, including your animation frames. Keep it in your Google Drive, then use Restore on another computer.</p><a class="btn" href="${url}" download="${esc(slug(S.name))}-split-decision-backup.json">${ico('download')} Download backup file</a> <button class="btn sec" id="copyBk">Copy as text instead</button><p class="small muted" style="margin-top:10px">If the download button does nothing in this viewer, use Copy and paste the text into a Google Doc. You can paste it back later with Restore (save it as a .json file).</p>`); $('#copyBk').onclick=()=>{navigator.clipboard.writeText(data).then(()=>toast('Copied! Paste it somewhere safe.')).catch(()=>toast('Copy blocked here. Try the download button.'));}; };
 /* ===================== SETTINGS MENU =====================
    Display and accessibility settings belong to the device (key splitDecision.settings), so they work on the landing page
@@ -1461,10 +1468,10 @@ function drawChromosome(ctx,x,y,s,alpha=1,rot=0,color=COL.dna,color2=COL.dna2,o=
 function drawChromatid(ctx,x,y,s,alpha=1,dir=-1,color=COL.dna,o={}){ // centromere leads toward the pole in direction dir; the arms trail behind
   if(alpha<=0||s<=0)return; const c=o.c==null?1:o.c, b=o.b==null?1:o.b; ctx.save(); ctx.translate(x,y); ctx.globalAlpha*=alpha; tube(ctx,chromatidPts(dir,s,{...o,c,b}),s*0.27*lerp(0.42,1,c),color); if(c>0.25){ ctx.globalAlpha*=clamp((c-0.25)/0.4,0,1); centromereDot(ctx,dir*lerp(0.075,0.1,b)*s,0,s*0.13); } ctx.restore(); }
 /* Loose chromatin: a few smooth looping threads, like yarn in a ball. */
-function drawChromatin(ctx,cx,cy,r,alpha,seed=3,color=COL.dna){ if(alpha<=0||r<=0)return; const R=srand(seed); ctx.save(); ctx.globalAlpha*=alpha; ctx.lineCap='round'; ctx.lineJoin='round'; const lw=Math.max(1.2,r*0.042);
+function drawChromatin(ctx,cx,cy,r,alpha,seed=3,color=COL.dna){ if(alpha<=0||r<=0)return; const R=srand(seed); ctx.save(); const base=ctx.globalAlpha*alpha; ctx.lineCap='round'; ctx.lineJoin='round'; const lw=Math.max(1.2,r*0.042);
   for(let k=0;k<5;k++){ const pts=[]; let th=R()*TAU; for(let j=0;j<10;j++){ th+=1.5+R()*1.6; const rad=(0.55+0.6*R())*r; pts.push([cx+Math.cos(th)*rad,cy+Math.sin(th)*rad]); }
     const path=()=>{ ctx.beginPath(); ctx.moveTo((pts[0][0]+pts[1][0])/2,(pts[0][1]+pts[1][1])/2); for(let j=1;j<pts.length-1;j++) ctx.quadraticCurveTo(pts[j][0],pts[j][1],(pts[j][0]+pts[j+1][0])/2,(pts[j][1]+pts[j+1][1])/2); };
-    path(); ctx.strokeStyle=mixHex(color,'#170a3a',0.35); ctx.lineWidth=lw+1; ctx.globalAlpha=alpha*0.5; ctx.stroke(); path(); ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.globalAlpha=alpha*0.92; ctx.stroke(); }
+    path(); ctx.strokeStyle=mixHex(color,'#170a3a',0.35); ctx.lineWidth=lw+1; ctx.globalAlpha=base*0.5; ctx.stroke(); path(); ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.globalAlpha=base*0.92; ctx.stroke(); }
   ctx.restore(); }
 /* Centrosome: a pair of barrel-shaped centrioles at right angles inside a soft halo. */
 function drawCentrosome(ctx,x,y,s,alpha=1,horse=false,col=COL.cen,line='#8b0f2e'){ if(alpha<=0)return; ctx.save(); ctx.translate(x,y); ctx.globalAlpha*=alpha;
@@ -1823,7 +1830,15 @@ function fiber(ctx,x0,y0,x1,y1,bend,color){ const g=ctx.createLinearGradient(x0,
 let OBJ_ID=1;
 function newFrame(){ return {objects:[],ink:null,bg:null,phase:'',el:{nucleus:false,dna:false,cen:false,spindle:false}}; }
 function migrateFrame(f){ if(!f.objects){ f.objects=[]; if(f.img){ f.bg=f.img; delete f.img; } if(f.ink===undefined) f.ink=null; } if(!f.el) f.el={}; if(f.phase==null) f.phase=''; f.objects=f.objects.filter(o=>o&&STAMP_DEFS.some(d=>d.type===o.type)); f.objects.forEach(o=>{ if(o.id==null) o.id=OBJ_ID; if(o.id>=OBJ_ID) OBJ_ID=o.id+1; }); return f; }
-function drawObj(ctx,o){ ctx.save(); ctx.translate(o.x,o.y); ctx.rotate(o.rot||0); ctx.globalAlpha=o.opacity==null?1:o.opacity; const s=o.size;
+/* Faded stamps are drawn at full strength on a scratch layer and composited once at the chosen opacity.
+   Drawing them directly with globalAlpha would let the many overlapping strokes inside a stamp stack back up toward opaque. */
+let OBJ_LAYER=null;
+function drawObj(ctx,o){ const op=o.opacity==null?1:clamp(o.opacity,0,1); if(op<=0) return;
+  if(op<0.995){ const W=ctx.canvas.width,H=ctx.canvas.height; if(!OBJ_LAYER) OBJ_LAYER=document.createElement('canvas'); if(OBJ_LAYER.width!==W||OBJ_LAYER.height!==H){ OBJ_LAYER.width=W; OBJ_LAYER.height=H; }
+    const lc=OBJ_LAYER.getContext('2d'); lc.setTransform(1,0,0,1,0,0); lc.clearRect(0,0,W,H); lc.setTransform(ctx.getTransform()); drawObjRaw(lc,o);
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha*=op; ctx.drawImage(OBJ_LAYER,0,0); ctx.restore(); return; }
+  drawObjRaw(ctx,o); }
+function drawObjRaw(ctx,o){ ctx.save(); ctx.translate(o.x,o.y); ctx.rotate(o.rot||0); const s=o.size;
   switch(o.type){
     case 'cell': drawMembrane(ctx,0,0,s*2.2,s*1.7,o.pinch||0,o.color,o.color2); break;
     case 'nucleus': drawNucleus(ctx,0,0,s*0.9,1,0,{col:o.color,line:o.color2}); break;
@@ -1844,11 +1859,15 @@ function phaseChecks(f){ const obs=(f.objects||[]).filter(visible); const by=t=>
   const left=a=>a.filter(o=>o.x<cx-cw*0.12), right=a=>a.filter(o=>o.x>cx+cw*0.12), middle=a=>a.filter(o=>Math.abs(o.x-cx)<=cw*0.14);
   // a spindle stamp counts for the side its center OR its pole end (the point of the fan, local x = -1.4·size) sits on
   const poleX=o=>o.x-1.4*o.size*Math.cos(o.rot||0); const spinL=spin.some(o=>o.x<cx-cw*0.12||poleX(o)<cx-cw*0.12), spinR=spin.some(o=>o.x>cx+cw*0.12||poleX(o)>cx+cw*0.12);
-  const fadingNuc=(f.objects||[]).some(o=>o.type==='nucleus'&&(o.opacity==null?1:o.opacity)<0.85);
+  const opa=o=>o.opacity==null?1:o.opacity;
+  const fadingNuc=(f.objects||[]).some(o=>o.type==='nucleus'&&opa(o)<0.85);
+  const fadingChr=(f.objects||[]).some(o=>o.type==='chromatin'&&opa(o)<0.85);
+  const xsAny=(f.objects||[]).filter(o=>o.type==='chromosome'&&opa(o)>0.04); // a chromosome that has only begun to fade in still counts in prophase
   const poles=cen.length>=2&&left(cen).length>=1&&right(cen).length>=1;
+  const parting=cen.length>=2&&cen.some(o=>o.x<cx)&&cen.some(o=>o.x>cx)&&(Math.max(...cen.map(o=>o.x))-Math.min(...cen.map(o=>o.x)))>=cw*0.12; // one on each side of center and moving apart
   const R={
-   Interphase:[['A cell membrane',!!cell],['One intact nucleus with loose chromatin inside',nuc.some(o=>(o.opacity==null?1:o.opacity)>=0.85)&&chr.length>=1],['No condensed chromosomes yet',xs.length===0&&tids.length===0],['A centrosome (one pair, duplicating)',cen.length>=1]],
-   Prophase:[['Chromosomes condensing inside the cell (X shapes appear)',!!cell&&xs.length>=2],['Nuclear envelope breaking down (nucleus fading or gone)',nuc.length===0||fadingNuc],['Two centrosomes heading to opposite poles',poles],['Spindle fibers starting to form (one fiber is enough)',spin.length>=1]],
+   Interphase:[['A cell membrane',!!cell],['One intact nucleus with loose chromatin inside',nuc.some(o=>opa(o)>=0.85)&&chr.length>=1],['No condensed chromosomes yet',xs.length===0&&tids.length===0],['A centrosome (one pair, duplicating)',cen.length>=1]],
+   Prophase:[['Chromatin condensing into X-shaped chromosomes (chromatin fading or gone, at least one chromosome showing)',!!cell&&xsAny.length>=1&&(chr.length===0||fadingChr)],['Nuclear envelope breaking down (nucleus fading or gone)',nuc.length===0||fadingNuc],['Two centrosomes heading to opposite poles (one on each side of the middle)',parting],['Spindle fibers starting to form (one fiber is enough)',spin.length>=1]],
    Metaphase:[['Chromosomes lined up along the middle of the cell (metaphase plate)',!!cell&&xs.length>=2&&middle(xs).length===xs.length],['No nuclear envelope',nuc.length===0],['Centrosomes at opposite poles',poles],['Spindle fibers on both sides, reaching the chromosomes',spinL&&spinR]],
    Anaphase:[['Sister chromatids separated into single chromatids',!!cell&&tids.length>=4&&xs.length===0],['One group of chromatids moving toward each pole',left(tids).length>=2&&right(tids).length>=2],['Centrosomes at opposite poles',poles],['Spindle fibers on both sides (still present)',spinL&&spinR]],
    Telophase:[['Cell membrane beginning to pinch (cleavage furrow 20% or more)',!!cell&&(cell.pinch||0)>=0.2],['Two nuclei forming, one at each pole',nuc.length>=2&&left(nuc).length>=1&&right(nuc).length>=1],['DNA at both poles unwinding (chromatids or chromatin on each side)',left([...tids,...chr]).length>=1&&right([...tids,...chr]).length>=1],['Spindle breaking down (faded or gone)',spin.length===0]],
@@ -1938,7 +1957,9 @@ function L1_studio(V){
   function floodFill(x,y){ x=Math.floor(x);y=Math.floor(y); const id=dctx.getImageData(0,0,CW,CH),d=id.data; const i0=(y*CW+x)*4; const t=[d[i0],d[i0+1],d[i0+2],d[i0+3]]; const [fr,fg,fb]=[parseInt(color.slice(1,3),16),parseInt(color.slice(3,5),16),parseInt(color.slice(5,7),16)]; const match=i=>Math.abs(d[i]-t[0])<40&&Math.abs(d[i+1]-t[1])<40&&Math.abs(d[i+2]-t[2])<40&&Math.abs(d[i+3]-t[3])<40; const stack=[[x,y]]; const seen=new Uint8Array(CW*CH); while(stack.length){ const [px,py]=stack.pop(); let lx=px; while(lx>=0&&match((py*CW+lx)*4)&&!seen[py*CW+lx]) lx--; lx++; let s1=false,s2=false; for(let cx=lx;cx<CW;cx++){ const p=py*CW+cx; if(!match(p*4)||seen[p]) break; seen[p]=1; d[p*4]=fr;d[p*4+1]=fg;d[p*4+2]=fb;d[p*4+3]=255; if(py>0){const up=(py-1)*CW+cx; const m=match(up*4)&&!seen[up]; if(m&&!s1){stack.push([cx,py-1]);s1=true;} else if(!m) s1=false;} if(py<CH-1){const dn=(py+1)*CW+cx; const m=match(dn*4)&&!seen[dn]; if(m&&!s2){stack.push([cx,py+1]);s2=true;} else if(!m) s2=false;} } } dctx.putImageData(id,0,0); }
   function down(e){ if(playing) return; e.preventDefault(); prev.setPointerCapture(e.pointerId); const [x,y]=pos(e); p0=[x,y];
     if(tool==='stamp'&&stamp){ snapshot(); const o={id:OBJ_ID++,type:stamp.type,x,y,size:stamp.size,rot:0,opacity:1,color:stamp.color,color2:stamp.color2,pinch:0}; cur().objects.push(o); sel=o; commitObjs(); props(); setTool('select'); toast('Placed. Drag to move, pull a corner to resize, drag the gold dot to rotate.'); return; }
-    if(tool==='select'){ const h=handleAt(x,y); if(h){ snapshot(); drag={mode:h,ox:x,oy:y,sx:sel.x,sy:sel.y,size:sel.size,rot:sel.rot||0,d0:Math.hypot(x-sel.x,y-sel.y)}; return; } const hit=[...cur().objects].reverse().find(o=>hitObj(o,x,y)); sel=hit||null; props(); drawHandles(); if(hit){ snapshot(); drag={mode:'move',ox:x,oy:y,sx:hit.x,sy:hit.y}; } return; }
+    if(tool==='select'){ const h=handleAt(x,y); const top=[...cur().objects].reverse().find(o=>hitObj(o,x,y)); // topmost stamp under the pointer wins, even if it is faded out
+      if(h&&(h!=='move'||!top||top===sel)){ snapshot(); drag={mode:h,ox:x,oy:y,sx:sel.x,sy:sel.y,size:sel.size,rot:sel.rot||0,d0:Math.hypot(x-sel.x,y-sel.y)}; return; }
+      const hit=top; sel=hit||null; props(); drawHandles(); if(hit){ snapshot(); drag={mode:'move',ox:x,oy:y,sx:hit.x,sy:hit.y}; } return; }
     snapshot(); if(tool==='fill'){ floodFill(x,y); commitInk(); return; } if(tool==='text'){ openText(x,y); return; }
     drawing=true; if(tool==='pencil'||tool==='eraser'){ dctx.beginPath(); dctx.moveTo(x,y); } }
   function move(e){ if(playing) return; const [x,y]=pos(e);
