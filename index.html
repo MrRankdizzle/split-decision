@@ -843,7 +843,7 @@ const MARTY=(sz=64)=>`<span class="face" style="display:inline-grid;place-items:
 
 <!-- LANDING -->
 <section id="landing" class="landing">
-  <div class="land-top"><span class="app-ico" id="heroIco" role="img" aria-label="Split Decision: one cell dividing into two"></span><div class="eyebrow" style="margin:0">Little Chute Mustangs · Biology · Essential Standard 3.2</div><span class="spacer"></span><img alt="Little Chute Mustangs" id="lcLogoHero" class="lc-badge"><button class="menu-btn" data-menu type="button" aria-label="Menu and settings"></button></div>
+  <div class="land-top"><span class="app-ico" id="heroIco" role="img" aria-label="Split Decision: one cell dividing into two"></span><div class="eyebrow" style="margin:0">Little Chute Mustangs · Biology · Essential Standard 3.2</div><span class="spacer"></span><button class="menu-btn" data-menu type="button" aria-label="Menu and settings"></button></div>
   <div class="hero">
     <div class="hero-copy">
       <h1 class="title-split"><span>Split</span> <span>Decision</span></h1>
@@ -1137,7 +1137,7 @@ function heroLoop(){ cancelAnimationFrame(heroRaf); const cv=$('#heroCv'), ctx=c
 function openStudent(name){ name=name.trim(); if(name.length<2){toast('Type your name first.');return;} S=store.load(name)||blankState(name); migrateOldSettings(); store.save(); $('#landing').hidden=true; $('#app').hidden=false; $('#whoName').textContent=S.name; applySettings(); go(S.view.level,S.view.tab); window.scrollTo(0,0); }
 $('#startBtn').onclick=()=>openStudent($('#nameIn').value);
 $('#nameIn').addEventListener('keydown',e=>{if(e.key==='Enter') openStudent($('#nameIn').value)});
-$('#topLogo').innerHTML=$('#heroIco').innerHTML=APP_ICON; $('#lcLogoHero').src=LC_LOGO;
+$('#topLogo').innerHTML=$('#heroIco').innerHTML=APP_ICON;
 $('#reportBtn').innerHTML=ico('report')+' Portfolio'; $$('[data-menu]').forEach(b=>{ b.innerHTML=ico('menu'); b.onclick=openMenu; });
 $('#homeLink').onclick=e=>{ e.preventDefault(); goHome(); };
 $('#whoName').onclick=()=>openWho();
