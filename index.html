@@ -63,6 +63,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .top .spacer{flex:1}
 .top .who{font-size:.9rem;opacity:.95;display:flex;align-items:center;gap:10px;flex:none;justify-content:flex-end;white-space:nowrap}
 .top .who button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.3em .8em;font-weight:700}
+.top .who #whoName{background:transparent;border-color:transparent;font-weight:800;display:inline-flex;align-items:center;gap:.4em}.top .who #whoName::before{content:'';width:9px;height:9px;border-radius:50%;background:#8fe3a7;box-shadow:0 0 0 2px rgba(255,255,255,.25)}.top .who #whoName:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+.top .homelink{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;border-radius:12px;padding:2px 6px 2px 2px}.top .homelink:hover{background:rgba(255,255,255,.1)}
+.scare{text-align:center}.scare .scare-ico{width:56px;height:56px;margin:0 auto 6px;border-radius:50%;background:#fde8e8;color:#b42318;display:grid;place-items:center}.scare .scare-ico svg{width:32px;height:32px;stroke-width:2.4}.scare h3{color:#b42318;margin:.2em 0 .4em}.scare p{margin:.4em 0}.scare .row{justify-content:center}
 /* frame */
 .frame{display:block;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1560px;margin:0 auto}
 .frame:has(.studio-card){max-width:1880px}
@@ -200,6 +203,8 @@ canvas.cell{width:min(100%,max(320px,calc((100vh - 400px)*800/520)));margin-inli
 .filmstrip .fr{min-width:0;border:3px solid var(--line);border-radius:8px;background:#fff;position:relative;cursor:pointer;padding:0;overflow:hidden}
 .filmstrip .fr.on{border-color:var(--carolina)}
 .filmstrip .fr img{display:block;width:100%;height:54px;object-fit:cover}
+.filmstrip.picking .fr{outline:2px dashed rgba(21,52,90,.25);outline-offset:-2px}.filmstrip.picking .fr.on{border-color:var(--line)}.filmstrip .fr.picked{outline:3px solid #f2b705;outline-offset:-3px;background:#fff4cc}.filmstrip .fr.picked::after{content:'';position:absolute;right:4px;top:4px;width:16px;height:16px;border-radius:50%;background:#f2b705 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315345A' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center/11px no-repeat}
+.pickbox .pnum{width:3.4em;padding:2px 4px;font-family:var(--mono);font-weight:700;border:1px solid var(--line);border-radius:6px}.pickbox select{width:100%}
 .filmstrip .fr .n{position:absolute;left:3px;top:2px;font-size:.7rem;font-weight:900;color:#fff;background:rgba(0,0,0,.55);border-radius:4px;padding:0 5px}
 .filmstrip .fr .ph{display:block;font-size:.64rem;font-weight:800;color:#15345A;background:var(--paper2);padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .swatches{display:flex;flex-wrap:wrap;gap:5px}
@@ -219,7 +224,7 @@ canvas.cell{width:min(100%,max(320px,calc((100vh - 400px)*800/520)));margin-inli
 .propsbar .ptop{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
 .propsbar .ptop .eyebrow{margin:0;white-space:nowrap}
 .propsbar .ptop .tip{flex:1 1 0;min-width:0;font-size:.78rem;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.propsbar .ptop .row{margin-left:auto;gap:6px;flex:none;flex-wrap:nowrap}.propsbar .ptop .btn{padding:.25em .6em;white-space:nowrap}
+.propsbar .ptop .row{margin-left:auto;gap:6px;flex:none;flex-wrap:nowrap}.propsbar .ptop .ibtn{width:30px;height:30px}.propsbar .ptop .btn{padding:.25em .6em;white-space:nowrap}
 .propsbar .psl{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
 @container (min-width:900px){.propsbar .psl{grid-template-columns:repeat(3,1fr)}}
 @container (min-width:1240px){.propsbar .psl{grid-template-columns:repeat(4,1fr)}}
@@ -513,7 +518,7 @@ body.has-calc .frame{padding-bottom:96px}
 .lvstat .pbar{display:inline-block;width:70px;height:7px;border-radius:4px;background:var(--paper2);overflow:hidden;vertical-align:middle;margin-left:6px;box-shadow:inset 0 0 0 1px var(--line)}
 .lvstat .pbar i{display:block;height:100%;background:var(--carolina)}
 @media (max-width:1180px){.top .brand small{display:none}.top .lc-mini{display:none}}
-@media (max-width:1020px){.top .brand{display:none}.top .who>span{display:none}}
+@media (max-width:1020px){.top .brand{display:none}.top .who>#whoName{display:none}}
 @media (max-width:900px){.top{flex-wrap:wrap}.lvlnav{order:9;width:100%;margin-left:0}.lvlnav .lv{flex:1;padding-right:8px}.top .brand{display:block}}
 @media (max-width:760px){.lvstat{display:none}}
 @media (max-width:560px){.lvlnav .lt{font-size:.76rem;white-space:normal}.lvlnav .lt small{display:none}.lvlnav .ring{width:28px;height:28px}.lvlnav .ring b{width:21px;height:21px}.top #reportBtn{display:none}}
@@ -782,6 +787,10 @@ canvas.race{max-width:none}
 <script>
 /* ===================== ICON SET (inline SVG, no emoji anywhere) ===================== */
 const ICONS={
+ alert:'<path d="M12 3L2 20h20L12 3z"/><path d="M12 10v5"/><circle cx="12" cy="17.6" r=".9" fill="currentColor" stroke="none"/>',
+ fliph:'<path d="M12 3v18"/><path d="M9 7L4 12l5 5V7z"/><path d="M15 7l5 5-5 5V7z" fill="currentColor"/>',
+ flipv:'<path d="M3 12h18"/><path d="M7 9l5-5 5 5H7z"/><path d="M7 15l5 5 5-5H7z" fill="currentColor"/>',
+ tag:'<path d="M3 12V4h8l9 9-8 8-9-9z"/><circle cx="7.5" cy="8.5" r="1.3"/>',
  expand:'<path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/>',
  shrink:'<path d="M9 4v5H4"/><path d="M15 4v5h5"/><path d="M9 20v-5H4"/><path d="M15 20v-5h5"/>',
  pencil:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M13 7l3 3"/>',
@@ -864,12 +873,10 @@ const MARTY=(sz=64)=>`<span class="face" style="display:inline-grid;place-items:
 <!-- APP -->
 <div id="app" hidden>
   <header class="top">
-    <span id="topLogo" class="logo app-ico" role="img" aria-label="Split Decision"></span>
-    <div class="brand">Split Decision<small>Standard 3.2 · Review Lab</small></div>
+    <a class="homelink" id="homeLink" href="#" title="Back to the start screen"><span id="topLogo" class="logo app-ico" role="img" aria-label="Split Decision"></span><div class="brand">Split Decision</div></a>
     <nav class="lvlnav" id="lvlnav" aria-label="Proficiency levels"></nav>
     <div class="spacer"></div>
-    <img id="topLc" class="lc-mini" alt="Little Chute Mustangs">
-    <div class="who"><span id="whoName"></span><button id="reportBtn"></button><button class="menu-btn" data-menu type="button" aria-label="Menu and settings"></button></div>
+    <div class="who"><button id="whoName" type="button" title="Switch student or erase progress"></button><button id="reportBtn"></button><button class="menu-btn" data-menu type="button" aria-label="Menu and settings"></button></div>
   </header>
   <div class="frame">
     <main class="panel" id="panel"></main>
@@ -1130,8 +1137,26 @@ function heroLoop(){ cancelAnimationFrame(heroRaf); const cv=$('#heroCv'), ctx=c
 function openStudent(name){ name=name.trim(); if(name.length<2){toast('Type your name first.');return;} S=store.load(name)||blankState(name); migrateOldSettings(); store.save(); $('#landing').hidden=true; $('#app').hidden=false; $('#whoName').textContent=S.name; applySettings(); go(S.view.level,S.view.tab); window.scrollTo(0,0); }
 $('#startBtn').onclick=()=>openStudent($('#nameIn').value);
 $('#nameIn').addEventListener('keydown',e=>{if(e.key==='Enter') openStudent($('#nameIn').value)});
-$('#topLogo').innerHTML=$('#heroIco').innerHTML=APP_ICON; $('#topLc').src=LC_LOGO; $('#lcLogoHero').src=LC_LOGO;
-$('#reportBtn').innerHTML=ico('report')+' Portfolio'; $$('[data-menu]').forEach(b=>{ b.innerHTML=ico('menu')+'<span>Menu</span>'; b.onclick=openMenu; });
+$('#topLogo').innerHTML=$('#heroIco').innerHTML=APP_ICON; $('#lcLogoHero').src=LC_LOGO;
+$('#reportBtn').innerHTML=ico('report')+' Portfolio'; $$('[data-menu]').forEach(b=>{ b.innerHTML=ico('menu'); b.onclick=openMenu; });
+$('#homeLink').onclick=e=>{ e.preventDefault(); goHome(); };
+$('#whoName').onclick=()=>openWho();
+function goHome(){ if(S){ store.save(); $('#nameIn').value=S.name; } S=null; renderLanding(); window.scrollTo(0,0); }
+function openWho(){ if(!S) return; modal(`<div class="eyebrow">Signed in as</div><h3 style="margin:.1em 0 .6em">${esc(S.name)}</h3>
+  <p class="small muted" style="margin:0 0 10px">Your work saves on this device under this name. Finished for today? Switch student so the next person starts with their own name.</p>
+  <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="whoSwitch" type="button">${ico('users')} Switch student</button><button class="btn sec" id="whoBackup" type="button">${ico('save')} Backup my work</button><button class="btn sec" id="whoCancel" type="button">Cancel</button></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+  <button class="btn sm bad" id="whoErase" type="button">${ico('trash')} Erase all of ${esc(S.name)}'s progress</button>`,{onOpen:b=>{
+    $('#whoCancel',b).onclick=closeModal; $('#whoSwitch',b).onclick=()=>{ closeModal(); doSwitch(); }; $('#whoBackup',b).onclick=()=>{ closeModal(); doBackup(); };
+    $('#whoErase',b).onclick=()=>eraseStudentScare(); }}); }
+function eraseStudentScare(){ const name=S.name; modal(`<div class="scare"><div class="scare-ico">${ico('alert')}</div><h3>Erase everything for ${esc(name)}?</h3>
+  <p>This wipes <b>all</b> of this student's work on this device: every stop-motion frame, every lesson, practice and checkpoint result, and the portfolio. <b>It cannot be undone.</b></p>
+  <p class="small">Want to keep a copy first? Backup downloads a file you can restore later from the menu.</p>
+  <label class="small" style="display:block;margin:10px 0 4px">Type <b>${esc(name)}</b> to confirm:</label><input id="eraseName" autocomplete="off" style="width:100%;max-width:320px">
+  <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn bad" id="eraseGo" type="button" disabled>${ico('trash')} Erase everything</button><button class="btn sec" id="eraseBackup" type="button">${ico('save')} Backup first</button><button class="btn" id="eraseNo" type="button">Keep my work</button></div></div>`,{onOpen:b=>{
+    const inp=$('#eraseName',b), go=$('#eraseGo',b); inp.oninput=()=>{ go.disabled=inp.value.trim().toLowerCase()!==name.trim().toLowerCase(); }; setTimeout(()=>inp.focus(),50);
+    $('#eraseNo',b).onclick=closeModal; $('#eraseBackup',b).onclick=()=>doBackup();
+    go.onclick=()=>{ try{ localStorage.removeItem(KEY+slug(name)); if(localStorage.getItem(KEY+'last')===name) localStorage.removeItem(KEY+'last'); }catch(e){} S=null; closeModal(); renderLanding(); $('#nameIn').value=''; toast('Erased. '+name+' starts fresh next time.',4000); }; }}); }
 const doSwitch=()=>{store.save(); S=null; renderLanding();};
 $('#restoreIn').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const v=unpackState(JSON.parse(r.result)); if(!v.name) throw 0; S=deepMerge(blankState(v.name),v); store.save(); toast('Backup restored for '+S.name); openStudent(S.name);}catch(err){toast('That file is not a Split Decision backup.');} }; r.readAsText(f); e.target.value=''; });
 const doBackup=()=>{ const data=JSON.stringify(S); const url=URL.createObjectURL(new Blob([data],{type:'application/json'})); modal(`<h3>Backup your progress</h3><p>This file holds everything, including your animation frames. Keep it in your Google Drive, then use Restore on another computer.</p><a class="btn" href="${url}" download="${esc(slug(S.name))}-split-decision-backup.json">${ico('download')} Download backup file</a> <button class="btn sec" id="copyBk">Copy as text instead</button><p class="small muted" style="margin-top:10px">If the download button does nothing in this viewer, use Copy and paste the text into a Google Doc. You can paste it back later with Restore (save it as a .json file).</p>`); $('#copyBk').onclick=()=>{navigator.clipboard.writeText(data).then(()=>toast('Copied! Paste it somewhere safe.')).catch(()=>toast('Copy blocked here. Try the download button.'));}; };
@@ -1260,7 +1285,7 @@ function openMenu(){ if($('.set-layer')) return; const opener=document.activeEle
   const hear=$('#setHear',layer); if(hear) hear.onclick=()=>speak('This is how lessons and questions will sound. One cell divides into two identical daughter cells.');
   $('#mWords',layer).onclick=()=>{ close(); openWordBank(); };
   if(signed){ $('#mPort',layer).onclick=()=>{ close(); $('#reportBtn').click(); }; $('#mBack',layer).onclick=()=>{ close(); doBackup(); }; $('#mSwitch',layer).onclick=()=>{ close(); doSwitch(); };
-    $('#resetMe',layer).onclick=()=>confirmBox('Erase everything for '+S.name+'? This cannot be undone.',()=>{ try{localStorage.removeItem(KEY+slug(S.name));}catch(e){} S=null; close(); renderLanding(); }); }
+    $('#resetMe',layer).onclick=()=>{ close(); eraseStudentScare(); }; }
   $('#setReset',layer).onclick=()=>{ Object.assign(SET,SET_DEF); saveSettings(); applySettings(); dispatchEvent(new Event('resize')); close(); toast('Settings reset.'); if(!$('#landing').hidden) heroLoop(); };
 }
 applySettings();
@@ -1882,7 +1907,7 @@ function drawObj(ctx,o){ const op=o.opacity==null?1:clamp(o.opacity,0,1); if(op<
     const lc=OBJ_LAYER.getContext('2d'); lc.setTransform(1,0,0,1,0,0); lc.clearRect(0,0,W,H); lc.setTransform(ctx.getTransform()); drawObjRaw(lc,o);
     ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha*=op; ctx.drawImage(OBJ_LAYER,0,0); ctx.restore(); return; }
   drawObjRaw(ctx,o); }
-function drawObjRaw(ctx,o){ ctx.save(); ctx.translate(o.x,o.y); ctx.rotate(o.rot||0); const s=o.size;
+function drawObjRaw(ctx,o){ ctx.save(); ctx.translate(o.x,o.y); ctx.rotate(o.rot||0); if(o.fx||o.fy) ctx.scale(o.fx?-1:1,o.fy?-1:1); const s=o.size;
   switch(o.type){
     case 'cell': drawMembrane(ctx,0,0,s*2.2,s*1.7,o.pinch||0,o.color,o.color2); break;
     case 'nucleus': drawNucleus(ctx,0,0,s*0.9,1,0,{col:o.color,line:o.color2}); break;
@@ -1896,7 +1921,8 @@ function drawObjRaw(ctx,o){ ctx.save(); ctx.translate(o.x,o.y); ctx.rotate(o.rot
     case 'drawing': { const im=drawingImg(o); if(im){ const sc=o.size/o.w; ctx.scale(sc,sc); ctx.drawImage(im,-o.w/2,-o.h/2); } break; }
   } ctx.restore(); }
 function objBox(o){ if(o.type==='drawing') return [o.size,o.size*o.h/o.w]; return (STAMP_DEFS.find(d=>d.type===o.type)||STAMP_DEFS[0]).box(o.size); }
-function localPt(o,px,py){ const dx=px-o.x, dy=py-o.y, c=Math.cos(-(o.rot||0)), s=Math.sin(-(o.rot||0)); return [dx*c-dy*s, dx*s+dy*c]; }
+function localPt(o,px,py){ const dx=px-o.x, dy=py-o.y, c=Math.cos(-(o.rot||0)), s=Math.sin(-(o.rot||0)); let lx=dx*c-dy*s, ly=dx*s+dy*c; if(o.fx) lx=-lx; if(o.fy) ly=-ly; return [lx,ly]; }
+function toWorld(o,lx,ly){ if(o.fx) lx=-lx; if(o.fy) ly=-ly; const c=Math.cos(o.rot||0), s=Math.sin(o.rot||0); return [lx*c-ly*s, lx*s+ly*c]; }
 function hitObj(o,px,py){ const [w,h]=objBox(o); const [lx,ly]=localPt(o,px,py); if(Math.abs(lx)>w/2+6||Math.abs(ly)>h/2+6) return false;
   if(o.type!=='drawing'||LIVE.has(o.id)) return true;
   const a=drawingAlpha(o); if(!a) return true; const sc=o.size/o.w; const ix=Math.round(lx/sc+o.w/2), iy=Math.round(ly/sc+o.h/2), r=Math.ceil(7/sc); // a drawing only catches the pointer where it has ink
@@ -1973,7 +1999,7 @@ function L1_studio(V){
     </div>
     <div class="srail">
       <div class="card soft" id="progress" style="margin:0 0 10px"><div class="row" style="justify-content:space-between;align-items:center;gap:6px"><div class="eyebrow" style="margin:0">Progress · ${MIN_FRAMES} frames</div><button class="hintbtn" type="button" id="tipsBtn" aria-expanded="false" style="margin:0;padding:2px 9px;font-size:.76rem">${ico('bulb')} Tips from Marty</button></div><div class="status" id="status" aria-live="polite"></div></div>
-      <div class="card soft" id="guide" style="margin:0"><div class="eyebrow">This frame's phase</div><select id="phaseSel" aria-label="Phase shown in this frame"><option value="">— choose phase —</option>${PHASES.map(p=>`<option>${p}</option>`).join('')}</select><div id="guideBody"></div></div>
+      <div class="card soft" id="guide" style="margin:0"><div class="row" style="justify-content:space-between;align-items:center;gap:6px"><div class="eyebrow" style="margin:0">This frame's phase</div><button class="hintbtn" type="button" id="pickBtn" title="Label several frames at once" style="margin:0;padding:2px 9px;font-size:.76rem">${ico('tag')} Label many frames</button></div><select id="phaseSel" aria-label="Phase shown in this frame"><option value="">— choose phase —</option>${PHASES.map(p=>`<option>${p}</option>`).join('')}</select><div id="guideBody"></div></div>
     </div>
   </div></div>`;
   marty($('#mHost',V),'Stop-motion means small changes between frames. Pick this frame\'s phase in the panel on the right and I will show what should be happening and tick off the parts as you add them. Place stamps, then press <b>Duplicate</b> (the gold button beside the stage) and nudge: drag, resize, rotate, fade with opacity, pinch the cell. Anything you draw with the pencil, line, fill or text tools becomes a movable piece too. The eye icon shows the previous frame as a ghost so you can see how far you moved something.',{hint:()=>'Aim for about 8 frames per phase, 50 in all. Interphase: cell, nucleus, chromatin, and one centrosome that doubles into a side-by-side pair by its last frame. Prophase: chromatin fades out while chromosomes fade in, the nucleus fades, two centrosomes slide to the poles, and a single spindle fiber is enough to start. Metaphase: chromosomes lined up in the middle with spindle fibers on both sides. Anaphase: swap each chromosome for two single chromatids, one in each color, and move them apart a little each frame. Telophase: nuclei fade back in around each group, pinch the cell. Cytokinesis: pinch all the way.'});
@@ -1997,10 +2023,24 @@ function L1_studio(V){
   /* eraser: rubs pixels out of whichever drawings sit under the brush, then re-crops them */
   function liveOf(o){ let L=LIVE.get(o.id); if(!L){ const c=document.createElement('canvas'); c.width=o.w; c.height=o.h; const x=c.getContext('2d'); const im=DRAW_IMGS.get(o.img); if(im) x.drawImage(im,0,0); L={c,x,o,dirty:false}; LIVE.set(o.id,L); } return L; }
   function eraseAt(x,y){ const r=bsz()*1.5; let hit=false; for(const o of drawingsOf(cur())){ const [w,h]=objBox(o); const [lx,ly]=localPt(o,x,y); if(Math.abs(lx)>w/2+r||Math.abs(ly)>h/2+r) continue; const L=liveOf(o); const sc=o.size/o.w; L.x.save(); L.x.globalCompositeOperation='destination-out'; L.x.beginPath(); L.x.arc(lx/sc+o.w/2,ly/sc+o.h/2,r/sc,0,7); L.x.fill(); L.x.restore(); L.dirty=true; hit=true; } return hit; }
-  function finishErase(){ let changed=false; for(const L of LIVE.values()){ if(!L.dirty) continue; changed=true; const o=L.o, a=cur().objects; const cr=cropCanvas(L.c); if(!cr){ a.splice(a.indexOf(o),1); if(sel===o) sel=null; continue; } const sc=o.size/o.w, c=Math.cos(o.rot||0), s=Math.sin(o.rot||0); const ncx=(cr.x0+cr.c.width/2-o.w/2)*sc, ncy=(cr.y0+cr.c.height/2-o.h/2)*sc; o.x+=ncx*c-ncy*s; o.y+=ncx*s+ncy*c; o.w=cr.c.width; o.h=cr.c.height; o.size=o.w*sc; o.img=cr.c.toDataURL('image/png'); DRAW_IMGS.set(o.img,cr.c); } LIVE.clear(); if(changed){ commitObjs(); props(); } }
+  function finishErase(){ let changed=false; for(const L of LIVE.values()){ if(!L.dirty) continue; changed=true; const o=L.o, a=cur().objects; const cr=cropCanvas(L.c); if(!cr){ a.splice(a.indexOf(o),1); if(sel===o) sel=null; continue; } const sc=o.size/o.w; const [wx,wy]=toWorld(o,(cr.x0+cr.c.width/2-o.w/2)*sc,(cr.y0+cr.c.height/2-o.h/2)*sc); o.x+=wx; o.y+=wy; o.w=cr.c.width; o.h=cr.c.height; o.size=o.w*sc; o.img=cr.c.toDataURL('image/png'); DRAW_IMGS.set(o.img,cr.c); } LIVE.clear(); if(changed){ commitObjs(); props(); } }
   function commitObjs(){ save(); renderObjs(); strip(); rub(); }
-  let stripT=null; function strip(){ clearTimeout(stripT); stripT=setTimeout(async()=>{ const c=document.createElement('canvas'); c.width=192;c.height=144; const x=c.getContext('2d'); const thumbs=[]; for(const f of ST.frames){ await composeFrame(x,f,192,144); thumbs.push(c.toDataURL('image/jpeg',0.7)); } $('#strip',V).innerHTML=ST.frames.map((f,i)=>`<button class="fr ${i===ST.cur?'on':''}" data-i="${i}"><img src="${thumbs[i]}" alt="frame ${i+1}"><span class="n">${i+1}</span><span class="ph" style="${f.phase?'background:'+PHASE_TINT[f.phase]:''}">${f.phase||'unlabeled'}</span></button>`).join(''); $$('.fr',$('#strip',V)).forEach(b=>b.onclick=()=>{ST.cur=+b.dataset.i;save();showFrame();}); const st=$('#strip',V), on=$('.fr.on',V); if(on){ const l=on.offsetLeft-st.scrollLeft, r=l+on.offsetWidth, t=on.offsetTop-st.scrollTop, b=t+on.offsetHeight; if(l<0||r>st.clientWidth) st.scrollLeft=on.offsetLeft-st.clientWidth/2+on.offsetWidth/2; if(t<0||b>st.clientHeight) st.scrollTop=on.offsetTop-st.clientHeight/2+on.offsetHeight/2; } },60); }
-  function guide(){ const f=cur(); const G=$('#guideBody',V); if(!f.phase){ G.innerHTML=`<div class="small muted" style="margin-top:8px">Choose this frame's phase to see what should be happening and a short checklist.</div>`; return; } const ch=phaseChecks(f)||[]; const done=ch.filter(c=>c[1]).length; const n=ST.frames.filter(x=>x.phase===f.phase).length; const last=lastFrameOf(ST.frames,f.phase), isLast=last===ST.cur;
+  let pick=null, pickAnchor=null; // Set of frame indexes while labeling several frames at once
+  function setPick(on){ pick=on?new Set():null; pickAnchor=null; $('#strip',V).classList.toggle('picking',!!pick); paintPick(); guide(); }
+  function paintPick(){ $$('.fr',$('#strip',V)).forEach(b=>b.classList.toggle('picked',!!pick&&pick.has(+b.dataset.i))); const n=$('#pickN',V); if(n) n.textContent=pick?pick.size:0; }
+  function pickRange(a,b){ const lo=Math.max(0,Math.min(a,b)), hi=Math.min(ST.frames.length-1,Math.max(a,b)); pick=new Set(); for(let i=lo;i<=hi;i++) pick.add(i); paintPick(); }
+  let stripT=null; function strip(){ clearTimeout(stripT); stripT=setTimeout(async()=>{ const c=document.createElement('canvas'); c.width=192;c.height=144; const x=c.getContext('2d'); const thumbs=[]; for(const f of ST.frames){ await composeFrame(x,f,192,144); thumbs.push(c.toDataURL('image/jpeg',0.7)); } $('#strip',V).innerHTML=ST.frames.map((f,i)=>`<button class="fr ${i===ST.cur?'on':''}" data-i="${i}"><img src="${thumbs[i]}" alt="frame ${i+1}"><span class="n">${i+1}</span><span class="ph" style="${f.phase?'background:'+PHASE_TINT[f.phase]:''}">${f.phase||'unlabeled'}</span></button>`).join(''); $$('.fr',$('#strip',V)).forEach(b=>b.onclick=ev=>{ const i=+b.dataset.i; if(pick){ if(ev.shiftKey&&pickAnchor!=null){ const lo=Math.min(pickAnchor,i), hi=Math.max(pickAnchor,i); for(let k=lo;k<=hi;k++) pick.add(k); } else { if(pick.has(i)) pick.delete(i); else pick.add(i); pickAnchor=i; } paintPick(); const a=$('#pickA',V), z=$('#pickZ',V); if(a&&z&&pick.size){ const arr=[...pick]; a.value=Math.min(...arr)+1; z.value=Math.max(...arr)+1; } return; } ST.cur=i;save();showFrame();}); paintPick(); const st=$('#strip',V), on=$('.fr.on',V); if(on){ const l=on.offsetLeft-st.scrollLeft, r=l+on.offsetWidth, t=on.offsetTop-st.scrollTop, b=t+on.offsetHeight; if(l<0||r>st.clientWidth) st.scrollLeft=on.offsetLeft-st.clientWidth/2+on.offsetWidth/2; if(t<0||b>st.clientHeight) st.scrollTop=on.offsetTop-st.clientHeight/2+on.offsetHeight/2; } },60); }
+  function guide(){ const f=cur(); const G=$('#guideBody',V); const sel0=$('#phaseSel',V); sel0.hidden=!!pick; $('#pickBtn',V).hidden=!!pick;
+    if(pick){ G.innerHTML=`<div class="pickbox"><div class="small" style="font-weight:800">Tap frames in the strip to pick them.</div><div class="small muted">Shift+tap picks everything between two frames.</div>
+      <div class="row" style="gap:6px;align-items:center;margin:8px 0;flex-wrap:wrap"><span class="small">or from</span><input type="number" id="pickA" class="pnum" min="1" max="${ST.frames.length}" value="${ST.cur+1}" aria-label="First frame"><span class="small">to</span><input type="number" id="pickZ" class="pnum" min="1" max="${ST.frames.length}" value="${ST.frames.length}" aria-label="Last frame"><button class="btn sm sec" id="pickGo" type="button">Pick range</button></div>
+      <div class="small" style="margin:6px 0"><b id="pickN">${pick.size}</b> frame(s) picked</div>
+      <label class="small" style="display:block;margin:6px 0 4px">Label them as</label><select id="pickPhase" aria-label="Phase for the picked frames"><option value="">— choose phase —</option>${PHASES.map(p=>`<option>${p}</option>`).join('')}<option value="__clear">(remove label)</option></select>
+      <div class="row" style="gap:8px;margin-top:10px"><button class="btn sm gold" id="pickApply" type="button">${ico('check')} Apply</button><button class="btn sm sec" id="pickDone" type="button">Done</button></div></div>`;
+      $('#pickGo',G).onclick=()=>{ pickRange(+$('#pickA',G).value-1,+$('#pickZ',G).value-1); };
+      $('#pickDone',G).onclick=()=>setPick(false);
+      $('#pickApply',G).onclick=()=>{ const ph=$('#pickPhase',G).value; if(!pick.size){ toast('Pick at least one frame first.'); return; } if(!ph){ toast('Choose a phase to label them with.'); return; } pick.forEach(i=>{ if(ST.frames[i]) ST.frames[i].phase=ph==='__clear'?'':ph; }); const n=pick.size; setPick(false); save(); strip(); rub(); showFrame(); toast(ph==='__clear'?`Removed the label from ${n} frame(s).`:`Labeled ${n} frame(s) as ${ph}.`,3500); };
+      return; }
+    if(!f.phase){ G.innerHTML=`<div class="small muted" style="margin-top:8px">Choose this frame's phase to see what should be happening and a short checklist.</div>`; return; } const ch=phaseChecks(f)||[]; const done=ch.filter(c=>c[1]).length; const n=ST.frames.filter(x=>x.phase===f.phase).length; const last=lastFrameOf(ST.frames,f.phase), isLast=last===ST.cur;
     G.innerHTML=`<p class="small" style="margin:8px 0">${PHASE_GUIDE[f.phase]}</p><div class="small" style="font-weight:800;margin:4px 0">By the last ${f.phase} frame, show:</div><div class="rubric">${ch.map(c=>`<div><span class="${c[1]?'ok':'no'}">${c[1]?ico('check'):'○'}</span><span>${c[0]}</span></div>`).join('')}</div><div class="small muted" style="margin-top:6px">${isLast?(done===ch.length?`This is your last ${f.phase} frame and the checker found all ${ch.length} parts on it.`:`This is your last ${f.phase} frame: ${done} of ${ch.length} parts found.`):`${done} of ${ch.length} found on this frame. The checker judges ${f.phase} by its last frame (frame ${last+1}).`}</div>${n<6?`<div class="small muted" style="margin-top:6px">${f.phase} has ${n} frame${n===1?'':'s'} so far; aim for at least 6 so the motion is visible.</div>`:''}<div class="small muted" style="margin-top:8px;border-top:1px solid var(--line);padding-top:6px">The checker only counts stamps and where they sit. It cannot judge your motion or your biology, so press Play and compare your movie with the lesson.</div>`; }
   function rub(){ guide(); const r=studioRubric(ST.frames); const curPh=cur().phase; $('#status',V).innerHTML=PHASES.map((p,i)=>{ const n=ST.frames.filter(f=>f.phase===p).length; return `<button type="button" class="pchip ${r.items[i].ok?'ok':''} ${p===curPh?'on':''}" data-ph="${p}" title="${r.items[i].ok?'The last '+p+' frame has every part the checker looks for. ':''}${n?'Jump to the first '+p+' frame':'No '+p+' frames yet'}">${p} <b>${n}</b></button>`; }).join('');
     $$('.pchip',V).forEach(b=>b.onclick=()=>{ const i=ST.frames.findIndex(f=>f.phase===b.dataset.ph); if(i<0){ toast(`No frames labeled ${b.dataset.ph} yet. Pick it in the phase panel for this frame.`); return; } ST.cur=i; save(); showFrame(); }); }
@@ -2009,12 +2049,13 @@ function L1_studio(V){
     const sw=(key,cur)=>`<div class="swatches">${PALETTE.map(c=>`<button data-pc="${key}" data-c="${c}" style="background:${c}" class="${c===cur?'on':''}" aria-label="${c}"></button>`).join('')}</div>`;
     const row=(id,label,min,max,val,unit,title)=>`<label class="small prow" title="${title||label}">${label}<input type="range" id="${id}" min="${min}" max="${max}" value="${val}" aria-label="${label}"><span style="display:flex;align-items:center;gap:2px"><input type="number" class="pnum" id="${id}N" min="${min}" max="${max}" value="${val}" aria-label="${label} (type a number)">${unit?`<span class="small muted">${unit}</span>`:''}</span></label>`;
     const op=Math.round((sel.opacity==null?1:sel.opacity)*100), rot=((Math.round((sel.rot||0)*180/Math.PI)%360)+360)%360;
-    P.innerHTML=`<div class="ptop"><div class="eyebrow">Selected: ${d.label}</div><div class="tip" title="${esc(d.tip)}">${d.tip}</div><div class="row"><button class="btn sm sec" id="oDup" title="Make another copy of this">${ico('copy')} Copy</button><button class="btn sm sec" id="oFront" title="Draw this on top of the others">On top</button><button class="btn sm bad" id="oDel">${ico('trash')} Delete</button></div></div>
+    P.innerHTML=`<div class="ptop"><div class="eyebrow">Selected: ${d.label}</div><div class="tip" title="${esc(d.tip)}">${d.tip}</div><div class="row"><button class="ibtn" id="oFlipH" title="Mirror left-right" aria-label="Mirror left-right">${ico('fliph')}</button><button class="ibtn" id="oFlipV" title="Mirror top-bottom" aria-label="Mirror top-bottom">${ico('flipv')}</button><button class="btn sm sec" id="oDup" title="Make another copy of this">${ico('copy')} Copy</button><button class="btn sm sec" id="oFront" title="Draw this on top of the others">On top</button><button class="btn sm bad" id="oDel">${ico('trash')} Delete</button></div></div>
       <div class="psl">${row('pOp','Opacity',0,100,op,'%','Fade in or out')}${row('pSz','Size',15,isDraw?800:220,Math.round(sel.size),'','Width in stage pixels')}${row('pRot','Rotation',0,360,rot,'°')}${sel.type==='cell'?row('pPin','Pinch',0,100,Math.round((sel.pinch||0)*100),'%','Cleavage furrow'):''}</div>
       <div class="pcol">${isDraw?`<span class="cg"><span class="small">Recolor</span>${sw('recolor',null)}</span>`:`<span class="cg"><span class="small">${sel.type==='chromosome'?'Chromatid 1 color':sel.type==='cell'?'Cytoplasm color':sel.type==='nucleus'?'Fill color':'Color'}</span>${sw('color',sel.color)}</span>${['chromosome','cell','nucleus','centrosome'].includes(sel.type)?`<span class="cg"><span class="small">${sel.type==='chromosome'?'Chromatid 2 color':sel.type==='cell'?'Membrane color':'Outline color'}</span>${sw('color2',sel.color2)}</span>`:''}`}</div>`;
     const live=(id,fn,min,max)=>{ const r=$(id,P), n=$(id+'N',P); if(!r) return; const apply=(v,src)=>{ v=clamp(Math.round(+v||0),min,max); fn(v); if(src!==r) r.value=v; if(src!==n) n.value=v; renderObjs(); }; const commit=()=>{ save(); strip(); rub(); }; r.oninput=ev=>apply(ev.target.value,r); r.onchange=commit; n.oninput=ev=>{ if(ev.target.value!=='') apply(ev.target.value,n); }; n.onchange=ev=>{ apply(ev.target.value,null); commit(); }; n.onkeydown=ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); n.blur(); } }; };
     live('#pOp',v=>{sel.opacity=v/100;},0,100); live('#pSz',v=>{sel.size=v;},15,isDraw?800:220); live('#pRot',v=>{sel.rot=v*Math.PI/180;},0,360); live('#pPin',v=>{sel.pinch=v/100;},0,100);
     $$('[data-pc]',P).forEach(b=>b.onclick=()=>{ if(b.dataset.pc==='recolor'){ snapshot(); recolorDrawing(sel,b.dataset.c); } else sel[b.dataset.pc]=b.dataset.c; $$(`[data-pc="${b.dataset.pc}"]`,P).forEach(x=>x.classList.toggle('on',x===b)); commitObjs(); });
+    $('#oFlipH',P).onclick=()=>{ snapshot(); sel.fx=!sel.fx; commitObjs(); }; $('#oFlipV',P).onclick=()=>{ snapshot(); sel.fy=!sel.fy; commitObjs(); };
     $('#oDup',P).onclick=()=>{ snapshot(); const c={...sel,id:OBJ_ID++,x:sel.x+30,y:sel.y+30}; cur().objects.push(c); sel=c; commitObjs(); props(); };
     $('#oFront',P).onclick=()=>{ const a=cur().objects; a.splice(a.indexOf(sel),1); a.push(sel); commitObjs(); };
     $('#oDel',P).onclick=()=>{ snapshot(); const a=cur().objects; a.splice(a.indexOf(sel),1); sel=null; commitObjs(); props(); }; }
@@ -2053,6 +2094,7 @@ function L1_studio(V){
   $('#tipsBtn',V).onclick=()=>{ const b=$('#tipsBox',V); b.hidden=!b.hidden; $('#tipsBtn',V).setAttribute('aria-expanded',String(!b.hidden)); };
   $('#onionChk',V).onchange=showFrame; $('#onionBtn',V).onclick=()=>{ const c=$('#onionChk',V); c.checked=!c.checked; $('#onionBtn',V).setAttribute('aria-pressed',String(c.checked)); showFrame(); };
   $('#phaseSel',V).onchange=e=>{cur().phase=e.target.value;save();showFrame();};
+  $('#pickBtn',V).onclick=()=>{ setPick(true); toast('Tap frames in the strip to pick them, then choose their phase and press Apply.',4000); };
   $('#dupBtn',V).onclick=()=>{ const f=cur(); const nf={objects:f.objects.map(o=>({...o,id:OBJ_ID++})),ink:f.ink,bg:f.bg,phase:f.phase,el:{...f.el}}; ST.frames.splice(ST.cur+1,0,nf); ST.cur++; save(); showFrame(); toast('Duplicated. Now nudge something a little.'); };
   $('#addBtn',V).onclick=()=>{ ST.frames.splice(ST.cur+1,0,newFrame()); ST.cur++; save(); showFrame(); };
   $('#leftBtn',V).onclick=()=>{ if(ST.cur===0)return; [ST.frames[ST.cur-1],ST.frames[ST.cur]]=[ST.frames[ST.cur],ST.frames[ST.cur-1]]; ST.cur--; save(); showFrame(); };
