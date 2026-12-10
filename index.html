@@ -282,7 +282,7 @@ canvas.cell{width:min(100%,max(320px,calc((100vh - 400px)*800/520)));margin-inli
 .hstage{position:relative;border-radius:26px;padding:14px 14px 16px;color:#eaf3fb;background:radial-gradient(120% 90% at 50% 38%,#2b6aa5 0%,#17406d 46%,#0d2240 100%);box-shadow:0 24px 50px -18px rgba(13,34,64,.65),inset 0 0 0 1px rgba(255,255,255,.12);overflow:hidden}
 .hstage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.4px);background-size:22px 22px;mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);pointer-events:none}
 .hstage canvas{position:relative;display:block;width:100%;aspect-ratio:800/500;transition:opacity .5s}
-.hstage-cap{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:3.1em;padding:2px 8px 10px}
+.hstage-cap{position:relative;display:grid;padding:2px 8px 10px}.hstage-cap .hc{grid-area:1/1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;visibility:hidden}.hstage-cap .hc.on{visibility:visible}
 .hstage-cap b{font-family:var(--display);font-size:1.3rem;color:#fff}
 .hstage-cap span{font-size:.95rem;color:#cfe3f5}
 .hstage-rail{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
@@ -862,7 +862,7 @@ const MARTY=(sz=64)=>`<span class="face" style="display:inline-grid;place-items:
     </div>
     <div class="hstage" id="heroStage">
       <canvas id="heroCv" role="img" aria-label="Animation of one cell dividing into two by mitosis"></canvas>
-      <div class="hstage-cap"><b id="heroPh">Interphase</b><span id="heroTx"></span></div>
+      <div class="hstage-cap" id="heroCap" aria-live="polite"></div>
       <div class="hstage-rail" id="heroRail"></div>
     </div>
   </div>
@@ -1123,12 +1123,12 @@ function renderLanding(){
   heroLoop();
 }
 const HERO_TX=['The cell grows and copies its DNA.','DNA packs into chromosomes and the nuclear envelope breaks apart.','Chromosomes line up across the middle.','Sister chromatids move apart to opposite poles.','Two new nuclei form as the cell begins to pinch.','The cytoplasm splits: one cell is now two.'];
-function heroLoop(){ cancelAnimationFrame(heroRaf); const cv=$('#heroCv'), ctx=cv.getContext('2d'), rail=$('#heroRail'); const SP=0.27, HOLD=0.75; let pos=0.25, last=performance.now(), curPh=-1;
+function heroLoop(){ cancelAnimationFrame(heroRaf); const cv=$('#heroCv'), ctx=cv.getContext('2d'), rail=$('#heroRail'); const cap=$('#heroCap'); if(!cap.children.length) cap.innerHTML=PHASES.map((p,i)=>`<div class="hc${i===0?' on':''}"><b>${p}</b><span>${HERO_TX[i]}</span></div>`).join(''); /* every caption occupies the same grid cell, so the card height never changes */ const SP=0.27, HOLD=0.75; let pos=0.25, last=performance.now(), curPh=-1;
   if(!rail.children.length) rail.innerHTML=PHASES.map((p,i)=>`<button type="button" data-p="${i}" aria-label="${p}"><span class="f">${p}</span><span class="s">${p[0]}</span><i></i></button>`).join('');
   const still=()=>reducedMotion();
   const size=()=>{ const dpr=Math.min(2,window.devicePixelRatio||1), w=Math.max(280,cv.clientWidth); cv.width=Math.round(w*dpr); cv.height=Math.round(w*dpr*500/800); };
   const paint=ts=>{ const t=Math.min(5.999,pos), ph=Math.floor(t); drawCellScene(ctx,t,cv.width,cv.height,{labels:false,time:still()?0:ts}); cv.style.opacity=pos>6+HOLD-0.12||pos<0.04?0:1;
-    if(ph!==curPh){ curPh=ph; $('#heroPh').textContent=PHASES[ph]; $('#heroTx').textContent=HERO_TX[ph]; $$('button',rail).forEach((b,i)=>b.classList.toggle('on',i===ph)); } $$('button i',rail).forEach((b,i)=>b.style.width=(i<ph?100:i===ph?(t-ph)*100:0)+'%'); };
+    if(ph!==curPh){ curPh=ph; $$('.hc',$('#heroCap')).forEach((c,i)=>c.classList.toggle('on',i===ph)); $$('button',rail).forEach((b,i)=>b.classList.toggle('on',i===ph)); } $$('button i',rail).forEach((b,i)=>b.style.width=(i<ph?100:i===ph?(t-ph)*100:0)+'%'); };
   const step=ts=>{ if($('#landing').hidden) return; const dt=Math.min(0.1,(ts-last)/1000); last=ts; pos+=dt*SP; if(pos>6+HOLD) pos=0; paint(ts); heroRaf=requestAnimationFrame(step); };
   $$('button',rail).forEach(b=>b.onclick=()=>{ pos=+b.dataset.p+(still()?0.6:0.02); curPh=-1; paint(performance.now()); });
   size(); window.onresize=()=>{ if(!$('#landing').hidden){ size(); paint(performance.now()); } };
